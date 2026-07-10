@@ -1,0 +1,20 @@
+<section class="panel quality-panel">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Resume health</p>
+      <h3>Resume Quality</h3>
+    </div>
+  </div>
+
+  <div class="quality-grid">
+    @for (item of items; track item.title) {
+      <article class="quality-card">
+        <div class="quality-icon">{{ item.icon }}</div>
+        <div class="quality-copy">
+          <h4>{{ item.title }}</h4>
+          <span [class]="getStatusClass(item.status)">{{ item.status }}</span>
+        </div>
+      </article>
+    }
+  </div>
+</section>

@@ -1,0 +1,12 @@
+.insight-panel ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  line-height: 1.7;
+}
+
+.success {
+  color: #bbf7d0;
+  background: rgba(34, 197, 94, 0.16);
+}

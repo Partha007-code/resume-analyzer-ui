@@ -1,0 +1,104 @@
+.ats-card {
+  padding: 32px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.28);
+  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  min-height: 100%;
+}
+
+.ring-shell {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: grid;
+  place-items: center;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.18));
+  animation: ringFade 900ms ease both;
+}
+
+.background,
+.progress {
+  fill: none;
+  stroke-width: 16;
+}
+
+.background {
+  stroke: rgba(255,255,255,0.12);
+}
+
+.progress {
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.1s ease, stroke 0.4s ease;
+}
+
+.score-center {
+  position: absolute;
+  display: flex;
+  gap: 4px;
+  align-items: baseline;
+  color: white;
+}
+
+.score-center span {
+  font-size: 46px;
+  font-weight: 800;
+}
+
+.score-center small {
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+.ats-info {
+  text-align: center;
+}
+
+.ats-info h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.verdict {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.verdict-excellent {
+  color: #4ade80;
+}
+
+.verdict-very-good {
+  color: #38bdf8;
+}
+
+.verdict-good {
+  color: #f59e0b;
+}
+
+.verdict-needs-work {
+  color: #f87171;
+}
+
+@keyframes ringFade {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-90deg) scale(1);
+  }
+}

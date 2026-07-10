@@ -1,0 +1,95 @@
+<div class="page">
+
+    <!-- LEFT SIDE -->
+    <section class="left">
+
+        <div class="badge">
+            ✨ AI Powered Resume Analyzer
+        </div>
+
+        <h1>
+            Analyze Your
+            <span>Resume</span>
+            Faster
+        </h1>
+
+        <p>
+            Upload your resume and receive an AI-powered ATS analysis with
+            strengths, weaknesses and personalized suggestions in seconds.
+        </p>
+
+    </section>
+
+    <!-- RIGHT SIDE -->
+    <section class="right">
+
+        <div class="upload-card">
+
+            <div class="drop-zone" [class.dragging]="isDragging" (dragover)="onDragOver($event)"
+                (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
+
+                <div class="upload-icon">
+                    📄
+                </div>
+
+                <h2>Upload Resume</h2>
+
+                <p class="subtitle">
+                    Drag & Drop your PDF here
+                </p>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <label class="browse-btn">
+
+                    Browse PDF
+
+                    <input type="file" accept=".pdf" hidden (change)="onFileSelected($event)" />
+
+                </label>
+
+                @if(selectedFile){
+
+                <div class="selected-file">
+
+                    <div class="file-icon">
+                        📄
+                    </div>
+
+                    <div class="file-info">
+
+                        <div class="file-name">
+                            {{ selectedFile.name }}
+                        </div>
+
+                        <div class="file-size">
+                            {{ (selectedFile.size / 1024).toFixed(1) }} KB
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="analyze-btn" (click)="analyzeResume()" [disabled]="isLoading || !selectedFile">
+
+                    {{ isLoading ? 'Analyzing...' : 'Analyze Resume →' }}
+
+                </button>
+
+                } @else {
+
+                <small class="hint">
+                    PDF only • Maximum 10 MB
+                </small>
+
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>

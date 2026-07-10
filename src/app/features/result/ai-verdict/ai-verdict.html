@@ -1,0 +1,13 @@
+<section class="verdict-card">
+  <div class="verdict-icon">🤖</div>
+  <div class="verdict-copy">
+    <p class="eyebrow">AI insight</p>
+    <h3>{{ title }}</h3>
+    <p class="summary">{{ summary }}</p>
+    <ul>
+      @for (bullet of bullets; track bullet) {
+        <li>{{ bullet }}</li>
+      }
+    </ul>
+  </div>
+</section>

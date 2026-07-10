@@ -1,0 +1,76 @@
+<div class="container">
+  <h1>AI Resume Analysis</h1>
+
+  <div class="score-card">
+    <svg class="progress-ring" viewBox="0 0 220 220" role="img" aria-label="ATS score progress">
+      <defs>
+        <linearGradient id="greenGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#22c55e" />
+          <stop offset="100%" stop-color="#10b981" />
+        </linearGradient>
+        <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8" />
+          <stop offset="100%" stop-color="#0ea5e9" />
+        </linearGradient>
+        <linearGradient id="orangeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f59e0b" />
+          <stop offset="100%" stop-color="#f97316" />
+        </linearGradient>
+        <linearGradient id="redGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ef4444" />
+          <stop offset="100%" stop-color="#dc2626" />
+        </linearGradient>
+      </defs>
+      <circle class="progress-bg" cx="110" cy="110" r="90"></circle>
+      <circle
+        class="progress-circle"
+        cx="110"
+        cy="110"
+        r="90"
+        [attr.stroke]="progressColor"
+        [attr.stroke-dasharray]="circumference"
+        [attr.stroke-dashoffset]="animatedProgressOffset"
+      ></circle>
+    </svg>
+
+    <div class="score-center">
+      <div class="score">{{ analysis.atsScore }}<span>/100</span></div>
+      <h2>ATS Score</h2>
+      <p [class]="'verdict ' + verdictClass">{{ verdict }}</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card strengths-card">
+      <h3>✅ Strengths</h3>
+      <ul>
+        @for (item of analysis.strengths; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="card weaknesses-card">
+      <h3>⚠️ Weaknesses</h3>
+      <ul>
+        @for (item of analysis.weaknesses; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="card suggestions-card">
+    <h3>💡 Suggestions</h3>
+    <ul>
+      @for (item of analysis.suggestions; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </div>
+
+  <div class="actions">
+    <button class="btn-primary" (click)="downloadReport()">Download PDF Report</button>
+    <button class="btn-secondary" (click)="goToUpload()">Analyze Another Resume</button>
+  </div>
+</div>

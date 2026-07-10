@@ -1,0 +1,23 @@
+<section class="panel skill-panel">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Core strengths</p>
+      <h3>Skill Match</h3>
+    </div>
+    <span class="pill">Live</span>
+  </div>
+
+  <div class="skills-list">
+    @for (skill of skills; track skill.name) {
+      <div class="skill-row">
+        <div class="skill-label-row">
+          <span>{{ skill.name }}</span>
+          <strong>{{ skill.score }}%</strong>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" [style.width.%]="skill.score" [style.background]="skill.accent"></div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

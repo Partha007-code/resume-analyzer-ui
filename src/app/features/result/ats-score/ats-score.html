@@ -1,0 +1,33 @@
+<section class="ats-card">
+  <div class="ring-shell">
+    <svg class="progress-ring" viewBox="0 0 220 220" role="img" aria-label="ATS score progress">
+      <defs>
+        <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#22c55e"></stop>
+          <stop offset="50%" stop-color="#38bdf8"></stop>
+          <stop offset="100%" stop-color="#8b5cf6"></stop>
+        </linearGradient>
+      </defs>
+      <circle class="background" cx="110" cy="110" r="90"></circle>
+      <circle
+        class="progress"
+        cx="110"
+        cy="110"
+        r="90"
+        [attr.stroke]="progressColor"
+        [attr.stroke-dasharray]="circumference"
+        [attr.stroke-dashoffset]="progressOffset"
+      ></circle>
+    </svg>
+
+    <div class="score-center">
+      <span>{{ normalizedScore }}</span>
+      <small>%</small>
+    </div>
+  </div>
+
+  <div class="ats-info">
+    <h2>ATS Score</h2>
+    <p [class]="verdictClass">{{ verdict }}</p>
+  </div>
+</section>

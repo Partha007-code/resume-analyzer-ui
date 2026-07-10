@@ -1,0 +1,64 @@
+.quality-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quality-card {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quality-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(139, 92, 246, 0.24));
+  font-size: 20px;
+}
+
+.quality-copy h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.status {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.excellent {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+
+.strong {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+}
+
+.good {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+
+.needs-work {
+  background: rgba(248, 113, 113, 0.16);
+  color: #fda4af;
+}
+
+@media (max-width: 640px) {
+  .quality-grid {
+    grid-template-columns: 1fr;
+  }
+}

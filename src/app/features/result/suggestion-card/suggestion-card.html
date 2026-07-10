@@ -1,0 +1,11 @@
+<article class="suggestion-card">
+  <div class="suggestion-icon">{{ icon }}</div>
+  <p>{{ suggestion }}</p>
+  <button type="button" (click)="copy()">
+    @if (copied) {
+      <span>Copied!</span>
+    } @else {
+      <span>Copy</span>
+    }
+  </button>
+</article>
